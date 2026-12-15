@@ -52,9 +52,7 @@ document.querySelectorAll('form[data-form]').forEach(form => {
 
       if (status) {
         status.classList.add('success');
-        status.innerHTML = formType === 'sample'
-          ? '✓ 신청이 접수되었습니다.<br>제품 소개서와 주문 안내를 이메일로 보내드렸습니다. (스팸함도 확인해 주세요)<br><br><a href="https://smartstore.naver.com/choopermarket/products/13628619061" target="_blank" style="display:inline-block;background:#5A1A2A;color:#F5F0E6;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;">🍷 샘플 킷 4병 바로 주문하기</a><br><small>\'추가구성\'에서 원하는 2조합 선택 → 총 4병</small>'
-          : '✓ 신청이 접수되었습니다.<br>1영업일 내 등록하신 이메일로 회신드리겠습니다.';
+        status.innerHTML = '✓ 신청이 접수되었습니다.<br>1영업일 내 등록하신 이메일로 회신드리겠습니다.';
       }
       // Meta Pixel — 전환(리드) 이벤트
       if (window.fbq) fbq('track', 'Lead', { content_name: formType, content_category: 'b2b_form' });
@@ -63,8 +61,8 @@ document.querySelectorAll('form[data-form]').forEach(form => {
       submitBtn.textContent = '✓ 접수 완료';
       setTimeout(() => {
         submitBtn.disabled = false;
-        const labels = { brochure: '제품 소개서 받기', sample: '샘플 킷 신청', inquiry: '거래 문의 보내기' };
-        submitBtn.textContent = labels[formType] || '제출';
+        const labels = { brochure: '제품 소개서 받기', inquiry: '거래 문의 보내기' };
+        submitBtn.textContent = form.id === 'sampleForm' ? '견적서 및 소개서 받기' : (labels[formType] || '제출');
       }, 4000);
     } catch (err) {
       console.error(err);
@@ -108,14 +106,11 @@ window.addEventListener('scroll', () => {
 
 // ───────── 2. 실시간 소셜 프루프 토스트 ─────────
 const TOAST_DATA = [
-  { emoji: '🍷', region: '강남구', biz: '와인바', action: '샘플 신청', time: '방금 전' },
   { emoji: '🏨', region: '해운대', biz: '5성 호텔', action: '거래 문의', time: '5분 전' },
   { emoji: '💒', region: '청담동', biz: '웨딩홀', action: '제품 소개서 다운로드', time: '12분 전' },
-  { emoji: '☕', region: '성수동', biz: '프리미엄 카페', action: '샘플 박스 신청', time: '23분 전' },
   { emoji: '🍽', region: '한남동', biz: '파인 다이닝', action: '거래 문의', time: '35분 전' },
   { emoji: '🛍', region: '서울', biz: '백화점 식품관', action: '대량 발주 견적', time: '1시간 전' },
   { emoji: '🏢', region: '판교', biz: 'IT 기업 후생복지', action: '제품 소개서 요청', time: '2시간 전' },
-  { emoji: '🤰', region: '강남', biz: '산후조리원', action: '샘플 박스 신청', time: '3시간 전' },
 ];
 const toastStack = document.getElementById('toastStack');
 let toastIdx = 0;
